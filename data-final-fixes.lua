@@ -56,7 +56,7 @@ for ki, vi in pairs(data.raw.fluid) do
 			{
 				type = "recipe",
 				name = vi.name .. "-flaring",
-				localised_name = vi.name .. " flaring",
+				localised_name = { "recipe-name.flare-stack-flaring", vi.localised_name or { "fluid-name." .. vi.name } },
 				categories = { "flaring" },
 				enabled = true,
 				hidden_in_factoriopedia = true,
@@ -86,7 +86,10 @@ function flarestack.incinerateRecipe(item, category, craft_category)
 		{
 			type = "recipe",
 			name = category .. "-" .. item.name .. "-incineration",
-			localised_name = "(" .. category .. ") " .. item.name .. " incineration",
+			localised_name = {
+				"recipe-name.flare-stack-incineration",
+				item.localised_name or { "?", { "item-name." .. item.name }, { "entity-name." .. item.name }, item.name },
+			},
 			categories = { craft_category },
 			enabled = true,
 			hidden_in_factoriopedia = true,
